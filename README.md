@@ -1,36 +1,66 @@
 # React Native Bluetooth ESC/POS & TSC Printer
 
-[![GitHub license](https://img.shields.io/badge/license-MIT-blue.svg)](https://raw.githubusercontent.com/vardrz/react-native-bluetooth-escpos-printer/master/LICENSE) [![npm version](https://badge.fury.io/js/@vardrz%2Freact-native-bluetooth-escpos-printer.svg)](https://badge.fury.io/js/@vardrz%2Freact-native-bluetooth-escpos-printer)
+[![GitHub license](https://img.shields.io/badge/license-MIT-blue.svg)](https://raw.githubusercontent.com/kietpio/react-native-bluetooth-escpos-printer/master/LICENSE) [![npm version](https://badge.fury.io/js/@kietpio%2Freact-native-bluetooth-escpos-printer.svg)](https://badge.fury.io/js/@kietpio%2Freact-native-bluetooth-escpos-printer)
 
-React Native plugin for Bluetooth ESC/POS & TSC printers.
+React Native plugin for Bluetooth ESC/POS & TSC thermal printers.
 
-> 💡 Still under development.  
-> ✅ Currently supports **Android**, **iOS support** planned.
+> ✅ Supports **Android** & **iOS**
 
-Any questions or bugs? Please open an [issue](https://github.com/vardrz/react-native-bluetooth-escpos-printer/issues).
+Any questions or bugs? Please open an [issue](https://github.com/kietpio/react-native-bluetooth-escpos-printer/issues).
 
 ---
 
 ## 🧩 Acknowledgments
 
-This project is a continuation of the excellent work started by [**Janus J K Lu**](https://github.com/januslo/react-native-bluetooth-escpos-printer) and later improved by [**Ccdilan**](https://github.com/ccdilan/react-native-bluetooth-escpos-printer).
-This fork by [**Farid Fatkhurrozak (Vardrz)**](https://github.com/vardrz/react-native-bluetooth-escpos-printer) builds upon Ccdilan’s version — adding **TypeScript support**, **minor native fixes**, and **extra print options**.
+This project is a continuation of the work by:
 
-Special thanks to both Janus and Ccdilan — their contributions laid the foundation  
-for this version to exist and continue evolving.
+- [**Janus J K Lu**](https://github.com/januslo/react-native-bluetooth-escpos-printer) — Original creator
+- [**Ccdilan**](https://github.com/ccdilan/react-native-bluetooth-escpos-printer) — Fork maintainer
+- [**Farid Fatkhurrozak (Vardrz)**](https://github.com/vardrz/react-native-bluetooth-escpos-printer) — TypeScript support & print improvements
+
+This fork by [**Kiet Pio**](https://github.com/kietpio/react-native-bluetooth-escpos-printer) adds:
+
+- ✅ **Gradle 9 compatibility** — Removed deprecated `jcenter()` and outdated `buildscript` block
+- ✅ **iOS duplicate symbol fix** — Properly exclude bundled `ZXingObjC` and use CocoaPods dependency
+- ✅ **Updated SDK targets** — `compileSdkVersion 35`, `minSdkVersion 24`, iOS 13.0+
 
 ---
 
 ## 📦 Installation
 
-**Install via NPM:**
+**Install from GitHub (recommended):**
 ```bash
-npm install @vardrz/react-native-bluetooth-escpos-printer --save
+npm install https://github.com/kietpio/react-native-bluetooth-escpos-printer.git --save
 ```
 
-**Or install via GitHub:**
+**For iOS, install pods:**
 ```bash
-npm install https://github.com/vardrz/react-native-bluetooth-escpos-printer.git --save
+cd ios && pod install
+```
+
+---
+
+## ⚙️ Setup
+
+### Android
+
+Add Bluetooth permissions to `android/app/src/main/AndroidManifest.xml`:
+```xml
+<uses-permission android:name="android.permission.BLUETOOTH" />
+<uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+<uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+<uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+```
+
+### iOS
+
+Add to `Info.plist`:
+```xml
+<key>NSBluetoothAlwaysUsageDescription</key>
+<string>This app needs Bluetooth access to connect to printers</string>
+<key>NSBluetoothPeripheralUsageDescription</key>
+<string>This app needs Bluetooth access to connect to printers</string>
 ```
 
 ---
@@ -43,7 +73,7 @@ import {
   BluetoothManager,
   BluetoothEscposPrinter,
   BluetoothTscPrinter
-} from '@vardrz/react-native-bluetooth-escpos-printer';
+} from '@kietpio/react-native-bluetooth-escpos-printer';
 ```
 
 ---
@@ -100,7 +130,7 @@ BluetoothManager.unpair(device.address)
 ### 📡 Events
 
 | Event Key | Description |
-|------------|--------------|
+|-----------|-------------|
 | `EVENT_DEVICE_ALREADY_PAIRED` | Emits paired devices array |
 | `EVENT_DEVICE_DISCOVER_DONE` | Emits when scanning completes |
 | `EVENT_DEVICE_FOUND` | Emits when new device found |
@@ -181,7 +211,7 @@ Prints image (base64 encoded).
 **Options:**
 
 | Key | Type | Description |
-|-----|------|--------------|
+|-----|------|-------------|
 | `width` | int | Target width (dots) |
 | `left` | int | Left padding (ignored if `center` true) |
 | `center` | bool | Center horizontally |
@@ -240,7 +270,22 @@ BluetoothEscposPrinter.openDrawer(0, 250, 250);
 
 ---
 
+## 🔄 Changes from upstream
+
+This fork includes the following fixes over `@vardrz/react-native-bluetooth-escpos-printer@0.1.2`:
+
+| Change | Details |
+|--------|---------|
+| 🔧 Remove `jcenter()` | Gradle 9.0 removed `jcenter()`. Replaced with `mavenCentral()` + `google()` |
+| 🔧 Remove stale `buildscript` | Removed outdated AGP 3.1.4 `buildscript` block that conflicts with host project |
+| 🔧 iOS duplicate symbols | Exclude bundled `ZXingObjC-3.2.2/` and use CocoaPods `ZXingObjC ~> 3.6` instead |
+| 🔧 iOS min target | Bumped from iOS 9.0 to 13.0 |
+| 🔧 Podspec modernized | `React` → `React-Core` dependency |
+
+---
+
 ## 🔗 References
 - [Original repo – januslo/react-native-bluetooth-escpos-printer](https://github.com/januslo/react-native-bluetooth-escpos-printer)
-- [Ccdilan fork – @ccdilan/react-native-bluetooth-escpos-printer](https://github.com/ccdilan/react-native-bluetooth-escpos-printer)
-- [This fork – @vardrz/react-native-bluetooth-escpos-printer](https://github.com/vardrz/react-native-bluetooth-escpos-printer)
+- [Ccdilan fork](https://github.com/ccdilan/react-native-bluetooth-escpos-printer)
+- [Vardrz fork](https://github.com/vardrz/react-native-bluetooth-escpos-printer)
+- [This fork – kietpio/react-native-bluetooth-escpos-printer](https://github.com/kietpio/react-native-bluetooth-escpos-printer)
