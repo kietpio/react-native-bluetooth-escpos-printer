@@ -10,30 +10,30 @@
 #import "PrintImageBleWriteDelegate.h"
 @implementation RNBluetoothEscposPrinter
 
-int WIDTH_58 = 384;
-int WIDTH_80 = 576;
-Byte ESC[] = {0x1b};
+static int WIDTH_58 = 384;
+static int WIDTH_80 = 576;
+static Byte ESC[] = {0x1b};
 //NSInteger ESC = 0x1b;
-Byte ESC_FS[] = {0x1c};
+static Byte ESC_FS[] = {0x1c};
 //NSInteger FS = 0x1C;
-Byte ESC_GS[] = {0x1D};
-Byte US[] = {0x1F};
-Byte DLE[] = {0x10};
-Byte DC4[] = {0x14};
-Byte DC1[] = {0x11};
-Byte SP[] = {0x20};
-Byte NL[] = {0x0A};
-Byte FF[] = {0x0C};
-Byte PIECE[] = {0xFF};
-Byte NUL[] =  {0x00};
-Byte SIGN[] = {0x21};//!
-Byte T[] = {0x74};//t
-Byte AND[] ={0x26}; //&
-Byte M[] = {0x4d};//M
-Byte V[] = {0x56};//V
-Byte A[] = {0x61};//a
-Byte E[] = {0x45};//E
-Byte G[] = {0x47};//G
+static Byte ESC_GS[] = {0x1D};
+static Byte US[] = {0x1F};
+static Byte DLE[] = {0x10};
+static Byte DC4[] = {0x14};
+static Byte DC1[] = {0x11};
+static Byte SP[] = {0x20};
+static Byte NL[] = {0x0A};
+static Byte FF[] = {0x0C};
+static Byte PIECE[] = {0xFF};
+static Byte NUL[] =  {0x00};
+static Byte SIGN[] = {0x21};//!
+static Byte T[] = {0x74};//t
+static Byte AND[] ={0x26}; //&
+static Byte M[] = {0x4d};//M
+static Byte V[] = {0x56};//V
+static Byte A[] = {0x61};//a
+static Byte E[] = {0x45};//E
+static Byte G[] = {0x47};//G
 
 RCTPromiseResolveBlock pendingResolve;
 RCTPromiseRejectBlock pendingReject;
